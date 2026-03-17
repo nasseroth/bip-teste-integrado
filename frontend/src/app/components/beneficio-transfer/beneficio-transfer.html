@@ -1,0 +1,46 @@
+<div class="container">
+  <h2>Transferir Valor</h2>
+
+  @if (error) {
+    <p class="msg-error">{{ error }}</p>
+  }
+  @if (success) {
+    <p class="msg-success">{{ success }}</p>
+  }
+
+  <mat-card>
+    <mat-card-content>
+      <form (ngSubmit)="transfer()" class="form">
+        <mat-form-field appearance="outline">
+          <mat-label>Benefício de origem</mat-label>
+          <mat-select [(ngModel)]="form.fromId" name="fromId" required>
+            @for (b of beneficios; track b.id) {
+              <mat-option [value]="b.id">{{ b.nome }} — {{ b.valor | brl }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Benefício de destino</mat-label>
+          <mat-select [(ngModel)]="form.toId" name="toId" required>
+            @for (b of beneficios; track b.id) {
+              <mat-option [value]="b.id">{{ b.nome }} — {{ b.valor | brl }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Valor (R$)</mat-label>
+          <input matInput appCurrencyInput [(ngModel)]="form.amount" name="amount" required />
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-flat-button type="submit" [disabled]="saving || !form.fromId || !form.toId">
+            {{ saving ? 'Transferindo...' : 'Transferir' }}
+          </button>
+          <a mat-stroked-button routerLink="/">Voltar</a>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

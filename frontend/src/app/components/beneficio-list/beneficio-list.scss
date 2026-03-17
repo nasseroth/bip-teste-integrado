@@ -1,0 +1,90 @@
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.spinner-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.empty-card {
+  text-align: center;
+  padding: 2rem;
+
+  p {
+    margin-bottom: 1rem;
+    color: var(--mat-sys-on-surface-variant, #666);
+  }
+}
+
+.table-card {
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead tr {
+  background: var(--mat-sys-surface-container, #f5f5f5);
+}
+
+th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--mat-sys-on-surface-variant, #555);
+}
+
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant, #e0e0e0);
+}
+
+tbody tr:hover {
+  background: var(--mat-sys-surface-container-low, #fafafa);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cell-nome {
+  font-weight: 500;
+}
+
+.cell-desc {
+  color: var(--mat-sys-on-surface-variant, #666);
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.col-valor {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-acoes {
+  text-align: center;
+  white-space: nowrap;
+  width: 100px;
+}
+
+.error {
+  color: var(--mat-sys-error, #d32f2f);
+  padding: 1rem;
+}

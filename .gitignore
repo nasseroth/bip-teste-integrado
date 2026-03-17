@@ -1,0 +1,15 @@
+# Backend
+backend-module/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+.settings
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db

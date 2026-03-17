@@ -1,0 +1,48 @@
+<div class="container">
+  <h2>Benefícios</h2>
+
+  @if (loading) {
+    <div class="spinner-wrapper">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  } @else if (error) {
+    <p class="error">{{ error }}</p>
+  } @else if (beneficios.length === 0) {
+    <mat-card class="empty-card">
+      <mat-card-content>
+        <p>Nenhum benefício cadastrado ainda.</p>
+        <a mat-flat-button routerLink="/new">Cadastrar primeiro benefício</a>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <mat-card class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th class="col-valor">Valor</th>
+            <th class="col-acoes">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (b of beneficios; track b.id) {
+            <tr>
+              <td class="cell-nome">{{ b.nome }}</td>
+              <td class="cell-desc">{{ b.descricao }}</td>
+              <td class="col-valor">{{ b.valor | brl }}</td>
+              <td class="col-acoes">
+                <a mat-icon-button [routerLink]="['/edit', b.id]" matTooltip="Editar">
+                  <mat-icon>edit</mat-icon>
+                </a>
+                <button mat-icon-button (click)="remove(b)" matTooltip="Excluir">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </mat-card>
+  }
+</div>
